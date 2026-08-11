@@ -1,0 +1,209 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+  }
+
+  body {
+    @apply bg-ink-950 text-white/80 font-sans antialiased overflow-x-hidden;
+  }
+
+  ::selection {
+    @apply bg-brand-500 text-white;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-white font-display uppercase tracking-tight;
+  }
+
+  /* Turuncu ince kaydırma çubuğu */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-ink-900;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-brand-600 rounded-full border-2 border-ink-900;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-brand-500;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+
+  .section {
+    @apply relative py-20 sm:py-28;
+  }
+
+  /* Bölüm üstü küçük turuncu etiket */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-brand-500/30 bg-brand-500/10
+           px-4 py-1.5 text-xs font-semibold uppercase tracking-[.18em] text-brand-400;
+  }
+
+  .section-title {
+    @apply mt-5 text-4xl leading-[1.05] sm:text-5xl lg:text-6xl;
+  }
+
+  .section-desc {
+    @apply mt-5 max-w-2xl text-base leading-relaxed text-white/55 sm:text-lg;
+  }
+
+  /* Dolgulu turuncu buton: hover'da içeriden beyaz perde açılır */
+  .btn {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full
+           px-7 py-3.5 text-sm font-semibold uppercase tracking-wider transition-all duration-300
+           focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2
+           focus-visible:ring-offset-ink-950;
+  }
+
+  .btn-primary {
+    @apply btn bg-brand-500 text-white shadow-glow hover:-translate-y-0.5;
+  }
+
+  .btn-primary::after {
+    content: '';
+    @apply absolute inset-0 -z-0 origin-left scale-x-0 bg-white transition-transform duration-500 ease-out;
+  }
+
+  .btn-primary:hover::after {
+    @apply scale-x-100;
+  }
+
+  .btn-primary:hover {
+    @apply text-ink-950;
+  }
+
+  .btn-primary > * {
+    @apply relative z-10;
+  }
+
+  .btn-ghost {
+    @apply btn border border-white/15 bg-white/[.03] text-white backdrop-blur
+           hover:border-brand-500/60 hover:bg-brand-500/10 hover:text-brand-300 hover:-translate-y-0.5;
+  }
+
+  .btn-light {
+    @apply btn bg-white text-ink-950 hover:bg-brand-500 hover:text-white hover:-translate-y-0.5;
+  }
+
+  .card {
+    @apply relative overflow-hidden rounded-2xl border border-white/[.08] bg-ink-850
+           shadow-card transition-all duration-500;
+  }
+
+  .card:hover {
+    @apply -translate-y-1.5 border-brand-500/40;
+  }
+
+  .nav-link {
+    @apply relative py-2 text-sm font-medium text-white/65 transition-colors duration-300 hover:text-white;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute -bottom-0.5 left-0 h-[2px] w-0 bg-brand-500 transition-all duration-300;
+  }
+
+  .nav-link:hover::after,
+  .nav-link.is-active::after {
+    @apply w-full;
+  }
+
+  .nav-link.is-active {
+    @apply text-white;
+  }
+
+  .mobile-link {
+    @apply rounded-xl px-4 py-3 text-base font-medium text-white/70 transition-all duration-300
+           hover:bg-brand-500/10 hover:pl-6 hover:text-brand-400;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-white/10 bg-ink-900/80 px-4 py-3.5 text-sm text-white
+           placeholder-white/35 outline-none transition-all duration-300
+           focus:border-brand-500 focus:bg-ink-850 focus:ring-4 focus:ring-brand-500/15;
+  }
+
+  .icon-tile {
+    @apply grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-brand-500/25
+           bg-brand-500/10 text-brand-400 transition-all duration-500;
+  }
+
+  .group:hover .icon-tile {
+    @apply border-brand-500 bg-brand-500 text-white;
+  }
+}
+
+@layer utilities {
+  .text-stroke {
+    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.16);
+    color: transparent;
+  }
+
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+}
+
+/* Swiper'ı marka paletine çekiyoruz.
+   Kendi CSS'i bizimkinden sonra yüklendiği için değişken API'sini kullanıyoruz —
+   böylece sıralamadan bağımsız olarak geçerli kalır. */
+.swiper {
+  --swiper-pagination-color: #ff6a00;
+  --swiper-pagination-bullet-inactive-color: #ffffff;
+  --swiper-pagination-bullet-inactive-opacity: 0.28;
+  --swiper-pagination-bullet-size: 9px;
+  --swiper-pagination-bullet-horizontal-gap: 5px;
+}
+
+.swiper .swiper-pagination-bullet {
+  transition: width 0.3s, background-color 0.3s, opacity 0.3s;
+}
+
+.swiper .swiper-pagination-bullet-active {
+  width: 28px;
+  border-radius: 999px;
+}
+
+/* Yorum kartları farklı uzunlukta; slaytlar içeriğe göre esnesin ama aynı hizada dursun */
+.reviews-swiper .swiper-wrapper {
+  align-items: stretch;
+}
+
+.reviews-swiper .swiper-slide {
+  height: auto;
+}
+
+/* Hareketi azalt tercihine saygı */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
